@@ -31,10 +31,14 @@ jobs:
       - name: Execute Selenium Tests
         run: mvn -B clean test -Dheadless=true
 
-      - name: Upload Test Reports
+      - name: Upload Extent Reports and Screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: selenium-test-reports
-          path: target/surefire-reports/
+          name: calculator-test-results
+          path: |
+            target/extent-reports/
+            target/screenshots/
+            target/surefire-reports/
           if-no-files-found: warn
+          retention-days: 14
